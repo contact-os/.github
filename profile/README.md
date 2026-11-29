@@ -10,8 +10,8 @@ Caldrion Ventures combines venture capital with a hands-on studio that identifie
 
 | Product | What it does | Repository | Live |
 |---|---|---|---|
-| Telephony OS | Phone system for every studio number: AI receptionists (Twilio ConversationRelay, ElevenLabs voices, Claude), SMS, an MCP server for Claude, an admin dashboard and CRM call logging, on one Cloudflare Worker. | [contact-os/telephony-mcp](https://github.com/contact-os/telephony-mcp) (private) | MCP server and admin dashboard on `telephony-mcp.caldrion.workers.dev` |
-| Email OS | AI agents that triage the email reaching every studio domain, draft or send replies within per-domain limits, log correspondence to the CRM, and expose an MCP server, dashboard and daily digest, on one Cloudflare Worker. | [contact-os/email-os](https://github.com/contact-os/email-os) (private) | MCP server and admin dashboard on `email-os.caldrion.workers.dev` |
+| Telephony OS | Phone system for every studio number: AI receptionists (Twilio ConversationRelay, ElevenLabs voices, Claude), SMS, an MCP server for Claude, an admin dashboard and CRM call logging, on one Cloudflare Worker. | [contact-os/telephony-mcp](https://github.com/contact-os/telephony-mcp) (private) | MCP server and admin dashboard on [omnichannel.moraph.com](https://omnichannel.moraph.com) |
+| Email OS | AI agents that triage the email reaching every studio domain, draft or send replies within per-domain limits, log correspondence to the CRM, and expose an MCP server, dashboard and daily digest, on one Cloudflare Worker. | [contact-os/email-os](https://github.com/contact-os/email-os) (private) | MCP server and admin dashboard on [email-os.moraph.workers.dev](https://email-os.moraph.workers.dev) |
 
 Both products log activity to the studio CRM (`caldrion-com/crm`).
 
