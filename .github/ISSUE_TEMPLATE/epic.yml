@@ -8,6 +8,13 @@ body:
       value: |
         An Epic sits under an Initiative and is the parent of Feature, Task and Bug sub-issues. After creating it, add its child issues as **sub-issues** and add the parent Initiative.
   - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Two to four sentences in plain English. What this body of work is and what will be different when it is finished. No technical terms.
+    validations:
+      required: true
+  - type: textarea
     id: outcome
     attributes:
       label: Outcome
@@ -34,3 +41,8 @@ body:
     attributes:
       label: Success metrics
       description: How we will measure that the outcome was achieved.
+  - type: textarea
+    id: technical-details
+    attributes:
+      label: Technical details
+      description: Optional, for engineers. A non-technical reader can stop above this field. Files, services, evidence, constraints and notes.
