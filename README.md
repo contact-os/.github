@@ -39,6 +39,17 @@ README.md                                   this file
 SECURITY.md                                 organization security policy (the default for every repository)
 ```
 
+### Who owns which file
+
+Four files are copies, written here by `scripts/org-templates.mjs` in `moraph-com/factory`. Change them in `moraph-com/factory`: a direct edit here is overwritten at the next sync.
+
+- `.github/ISSUE_TEMPLATE/bug.md`
+- `.github/ISSUE_TEMPLATE/decision-needed.md`
+- `.github/ISSUE_TEMPLATE/work-item.md`
+- `.github/pull_request_template.md`
+
+Every other file is edited here.
+
 ## Getting started
 
 Prerequisites: write access to `contact-os/.github` and the GitHub CLI (`gh`) or a browser.
@@ -46,7 +57,7 @@ Prerequisites: write access to `contact-os/.github` and the GitHub CLI (`gh`) or
 ```sh
 gh repo clone contact-os/.github
 cd .github
-# edit profile/README.md or a file under .github/, then open a pull request
+# edit a file this repository owns (see "Who owns which file"), then open a pull request
 ```
 
 There is nothing to install or build. No environment variables or secrets.
@@ -62,11 +73,7 @@ Changes take effect as soon as they reach `main`: the profile on https://github.
 
 ## Security
 
-Please do not report a vulnerability in a public issue. Report it privately:
-
-- Send a message through the contact form at [www.caldrion.com/contact](https://www.caldrion.com/contact), the contact published in [www.caldrion.com/.well-known/security.txt](https://www.caldrion.com/.well-known/security.txt). Start the message with "Security".
-
-The full policy is [SECURITY.md](SECURITY.md).
+To report a vulnerability, follow [SECURITY.md](SECURITY.md); never use a public issue.
 
 ## License / ownership
 
