@@ -4,6 +4,13 @@ title: "[Initiative]: "
 type: Initiative
 body:
   - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Two to four sentences in plain English. What this initiative is and what will be different when it succeeds. No technical terms.
+    validations:
+      required: true
+  - type: textarea
     id: outcome
     attributes:
       label: Outcome
@@ -36,3 +43,8 @@ body:
     attributes:
       label: Epics
       description: Link the Epics that deliver this Initiative (and add them as sub-issues).
+  - type: textarea
+    id: technical-details
+    attributes:
+      label: Technical details
+      description: Optional, for engineers. A non-technical reader can stop above this field. Files, services, evidence, constraints and notes.
