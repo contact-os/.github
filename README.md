@@ -36,6 +36,7 @@ profile/README.md                           the organization profile shown on gi
 .github/ISSUE_TEMPLATE/initiative.yml       Initiative form (type Initiative)
 .github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task)
 .github/pull_request_template.md            default pull request template
+.github/workflows/check.yml                 checks the issue forms, templates and links on every pull request
 README.md                                   this file
 SECURITY.md                                 organization security policy (the default for every repository)
 SUPPORT.md                                  organization support page: where to get help (the default for every repository)
