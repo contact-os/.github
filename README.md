@@ -7,7 +7,7 @@ Organization profile for Contact OS, with default issue templates and pull reque
 The special `.github` repository of the [contact-os](https://github.com/contact-os) organization. GitHub reads it in two ways:
 
 - `profile/README.md` is shown on the organization's page at https://github.com/contact-os. Edit it to change that page.
-- Files under `.github/` and `SECURITY.md` are the **defaults** for every repository in the organization that has no files of its own: issue templates, the pull request template and the security policy.
+- Files under `.github/` and `SECURITY.md` are the **defaults** for every repository in the organization that has no files of its own: issue templates, the pull request template, the security policy and the support page.
 
 ## Features
 
@@ -18,6 +18,7 @@ The special `.github` repository of the [contact-os](https://github.com/contact-
 - Issue chooser links (`config.yml`): Caldrion Ventures website (https://ventures.caldrion.com). Blank issues are allowed.
 - Default pull request template (`.github/pull_request_template.md`).
 - Organization security policy (`SECURITY.md`), the default for every repository without its own.
+- Organization support page (`SUPPORT.md`): where to get help (the Caldrion contact form) and where security reports go. GitHub links it as "Get help" in every repository without its own.
 
 ## Tech stack
 
@@ -38,6 +39,7 @@ profile/README.md                           the organization profile shown on gi
 .github/workflows/check.yml                 checks the issue forms, templates and links on every pull request
 README.md                                   this file
 SECURITY.md                                 organization security policy (the default for every repository)
+SUPPORT.md                                  organization support page: where to get help (the default for every repository)
 ```
 
 ## Getting started
