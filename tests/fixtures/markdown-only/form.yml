@@ -1,0 +1,7 @@
+name: Markdown only
+description: A test form.
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: Only words, nothing to fill in.

@@ -1,0 +1,20 @@
+name: Duplicate key
+name: Again
+description: A test form.
+body:
+  - type: markdown
+    attributes:
+      value: Say what you need.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+    validations:
+      required: true
+  - type: dropdown
+    id: answer
+    attributes:
+      label: Answer
+      options:
+        - "yes"
+        - "no"

@@ -1,0 +1,10 @@
+name: Unquoted yes
+description: A test form.
+type: Feature
+body:
+  - type: dropdown
+    attributes:
+      label: Pick
+      options:
+        - yes
+        - no
