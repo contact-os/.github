@@ -68,10 +68,18 @@ jobs:
               "upload": {"label", "description"},
           }
 
+          # The issue types contact-os has (gh api orgs/contact-os/issue-types). GitHub gives an issue from a template
+          # with any other type no type at all, so it drops out of the Initiative > Epic > Feature hierarchy.
+          # Add a type here when the organisation adds one.
+          ISSUE_TYPES = ("Task", "Bug", "Feature", "Initiative", "Epic")
+
           def check_common(where, data):
               for key in ("title", "type"):
                   if key in data and not isinstance(data[key], str):
                       errors.append(f"{where}: '{key}' must be text")
+              kind = data.get("type")
+              if isinstance(kind, str) and kind not in ISSUE_TYPES:
+                  errors.append(f"{where}: type '{kind}' is not an issue type of contact-os ({', '.join(ISSUE_TYPES)})")
               for key in ("labels", "assignees", "projects"):
                   value = data.get(key, "")
                   if not (isinstance(value, str) or isinstance(value, list) and all(map(text, value))):
