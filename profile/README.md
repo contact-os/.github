@@ -20,11 +20,11 @@ Omnichannel logs calls and conversations to the studio CRM (`caldrion-com/crm`).
 - **Issue forms.** Every repository uses the org's default templates: Bug, Feature, Work item, Decision needed, Epic and Initiative. New feature requests arrive labelled `needs-triage`.
 - **Issue hierarchy.** Work is organised as **Initiative** (a portfolio-level outcome, a quarter or more) > **Epic** (a shippable body of work) > **Feature / Task / Bug**, linked with sub-issues. Blocking relationships are recorded as issue dependencies.
 - **Labels.** Labels describe state and area, not type: `needs-triage`, `needs-info`, `blocked`, `security`, `documentation`, `dependencies`, plus `platform:*` (worker, mcp, web) and `area:*` labels per repository.
-- **Project board.** One GitHub Project, "Caldrion · Contact OS", covers both repositories, with Status (Backlog, Ready, In progress, In review, Done), Priority (P0–P3), Size (XS–XL) and two-week iterations.
+- **Project board.** One GitHub Project, "Caldrion · Contact OS", covers every contact-os repository, with Status (Backlog, Ready, In progress, In review, Done), Priority (P0–P3), Size (XS–XL) and two-week iterations.
 - **Pull requests.** PRs use the default template and reference their issue with `Closes #<n>`, so merging closes the issue and moves it to Done.
 
 ## Contact
 
-Use the contact options on [ventures.caldrion.com](https://ventures.caldrion.com). Please report security issues privately rather than in a public issue; see our [security policy](https://github.com/contact-os/.github/blob/main/SECURITY.md).
+Send a message through the contact form at [www.caldrion.com/contact](https://www.caldrion.com/contact); our [support page](https://github.com/contact-os/.github/blob/main/SUPPORT.md) says what to include. Please report security issues privately rather than in a public issue; see our [security policy](https://github.com/contact-os/.github/blob/main/SECURITY.md).
 
 <sub>© Caldrion LLC. All rights reserved.</sub>
