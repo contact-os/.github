@@ -62,6 +62,12 @@ class FormRules(unittest.TestCase):
     def test_invalid_yaml(self):
         self.assertOnlyError("invalid-yaml", "not valid YAML")
 
+    def test_dropdown_default_past_its_options(self):
+        self.assertOnlyError("dropdown-default", "'default' must be a whole number from 0 to 1")
+
+    def test_issue_type_the_org_does_not_have(self):
+        self.assertOnlyError("unknown-type", "type 'Feture' is not an issue type of contact-os")
+
     def test_config_unknown_key(self):
         self.assertOnlyError("config-unknown-key", "unknown key 'contact_link'")
 
@@ -100,6 +106,11 @@ class LinkRules(unittest.TestCase):
         self.assertEqual(broken, [])
         web, _ = check_links.scan("good/config.yml", FIXTURES)
         self.assertEqual(web, [("https://example.com", 4)])
+
+
+    def test_section_link_to_a_missing_heading(self):
+        _, broken = check_links.scan("broken-anchor/README.md", FIXTURES)
+        self.assertEqual(broken, [("README.md#no-such-heading", 3), ("#nowhere", 3)])
 
 
 class RepositoryTemplates(unittest.TestCase):

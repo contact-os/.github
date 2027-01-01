@@ -49,6 +49,24 @@ def problem(url):
     return result
 
 
+def anchors(md, cache={}):
+    """The #section names GitHub gives a Markdown file's headings: lowercase, punctuation dropped, spaces to -,
+    a repeated heading numbered -1, -2 and so on; plus any explicit <a name=...> or id=... in the file."""
+    if md not in cache:
+        names, seen = set(), {}
+        text = md.read_text(encoding="utf-8")
+        for heading in re.findall(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.sub(r"(?ms)^```.*?^```", "", text), re.M):
+            plain = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading)
+            plain = re.sub(r"<[^>]+>", "", plain).replace("`", "")
+            slug = re.sub(r"[^\w\- ]", "", plain.strip().lower()).replace(" ", "-")
+            count = seen.get(slug, 0)
+            seen[slug] = count + 1
+            names.add(slug if count == 0 else f"{slug}-{count}")
+        names.update(n.lower() for n in re.findall(r"<a\s+(?:name|id)=[\"']([^\"']+)[\"']", text))
+        cache[md] = names
+    return cache[md]
+
+
 def scan(name, root="."):
     """Return (web links as (url, line), broken relative links as (target, line)) in one file, named from root."""
     root = pathlib.Path(root)
@@ -60,10 +78,17 @@ def scan(name, root="."):
         if path.suffix != ".md":
             continue
         for target in RELATIVE.findall(line):
-            if re.match(r"[a-z][a-z0-9+.-]*:|#|//", target, re.I):
+            if re.match(r"[a-z][a-z0-9+.-]*:|//", target, re.I):
                 continue
             file = urllib.parse.unquote(re.split(r"[?#]", target)[0])
-            if not (root / (pathlib.Path(file.lstrip("/")) if file.startswith("/") else path.parent / file)).exists():
+            where = root / path if not file else root / (pathlib.Path(file.lstrip("/")) if file.startswith("/") else path.parent / file)
+            if not where.exists():
+                broken.append((target, number))
+                continue
+            # The #section part of a link to one of this repository's Markdown files (or within the file itself) must
+            # name one of its headings, or the reader lands at the top of the page.
+            fragment = urllib.parse.unquote(target.split("#", 1)[1]) if "#" in target else ""
+            if fragment and where.suffix == ".md" and where.is_file() and fragment.lower() not in anchors(where):
                 broken.append((target, number))
     return web, broken
 

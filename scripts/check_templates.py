@@ -53,7 +53,16 @@ def check_keys(errors, where, data, required, optional):
             errors.append(f"{where}: unknown key '{key}'")
 
 
+# The issue types contact-os has (gh api orgs/contact-os/issue-types). GitHub gives an issue from a template with any
+# other type no type at all, so it drops out of the Initiative > Epic > Feature hierarchy. Add a type here when the
+# organisation adds one.
+ISSUE_TYPES = ("Task", "Bug", "Feature", "Initiative", "Epic")
+
+
 def check_common(errors, where, data):
+    kind = data.get("type")
+    if isinstance(kind, str) and kind not in ISSUE_TYPES:
+        errors.append(f"{where}: type '{kind}' is not an issue type of contact-os ({', '.join(ISSUE_TYPES)})")
     for key in ("title", "type"):
         if key in data and not isinstance(data[key], str):
             errors.append(f"{where}: '{key}' must be text")
@@ -127,6 +136,11 @@ def check_form(errors, where, form):
                 errors.append(f"{at}: every option needs text (quote yes, no, true and numbers)")
             elif len(set(options)) != len(options):
                 errors.append(f"{at}: an option is listed twice")
+            if "default" in attributes:
+                # GitHub wants the position of an option, counted from 0, and hides the form otherwise.
+                default = attributes["default"]
+                if type(default) is not int or not 0 <= default < len(options):
+                    errors.append(f"{at}: 'default' must be a whole number from 0 to {len(options) - 1}, the position of an option counted from 0, not {default!r}")
     if not fields:
         errors.append(f"{where}: 'body' needs at least one element that is not markdown")
 

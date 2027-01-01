@@ -1,0 +1,9 @@
+name: Dropdown default
+description: A test form.
+type: Feature
+body:
+  - type: dropdown
+    attributes:
+      label: Pick
+      options: [a, b]
+      default: 2
