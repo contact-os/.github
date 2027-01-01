@@ -81,3 +81,15 @@ To report a vulnerability, follow [SECURITY.md](SECURITY.md); never use a public
 ## License / ownership
 
 Proprietary — © Caldrion LLC. All rights reserved.
+
+<!-- factory:current-work -->
+
+## Current work
+
+What Moraph Factory's agents are working on in this repository, refreshed automatically (2027-01-01). Each issue holds the detail.
+
+**In progress**
+
+- [Find the next work in contact-os/.github](https://github.com/contact-os/.github/issues/25) (in progress)
+
+<!-- /factory:current-work -->
