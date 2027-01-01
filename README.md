@@ -22,7 +22,7 @@ The special `.github` repository of the [contact-os](https://github.com/contact-
 
 ## Tech stack
 
-Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runtime.
+Markdown, Markdown issue templates and GitHub issue-form YAML. The checks are Python 3 with PyYAML; nothing is built or deployed.
 
 ## Repository structure
 
@@ -36,7 +36,11 @@ profile/README.md                           the organization profile shown on gi
 .github/ISSUE_TEMPLATE/initiative.yml       Initiative form (type Initiative)
 .github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task)
 .github/pull_request_template.md            default pull request template
-.github/workflows/check.yml                 checks the issue forms, templates and links on every pull request
+.github/workflows/check.yml                 runs the tests and both checks on every pull request
+scripts/check_templates.py                  checks the issue forms, templates and config.yml GitHub reads
+scripts/check_links.py                      checks relative and web links in the Markdown files and templates
+tests/test_check_templates.py               tests for both checks: each rule fires on a bad fixture, none on the good set
+tests/fixtures/                             one folder of bad files per rule, and a good set
 README.md                                   this file
 SECURITY.md                                 organization security policy (the default for every repository)
 SUPPORT.md                                  organization support page: where to get help (the default for every repository)
@@ -63,7 +67,19 @@ cd .github
 # edit a file this repository owns (see "Who owns which file"), then open a pull request
 ```
 
-There is nothing to install or build. No environment variables or secrets.
+There is nothing to build. No environment variables or secrets.
+
+### Running the checks locally
+
+Needs Python 3 and PyYAML (`pip install pyyaml`, or `apt install python3-yaml`). From the repository root:
+
+```sh
+python3 -m unittest tests/test_check_templates.py   # the checks' own tests
+python3 scripts/check_templates.py                  # check .github/ISSUE_TEMPLATE
+python3 scripts/check_links.py                      # check the links (needs the network)
+```
+
+Changing a rule in `scripts/check_templates.py`? Add a folder under `tests/fixtures/` holding one file that breaks it, and a test that expects its error.
 
 ## Deployment
 

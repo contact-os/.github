@@ -1,0 +1,7 @@
+name: Unknown type
+description: A test form.
+type: Feture
+body:
+  - type: textarea
+    attributes:
+      label: Summary

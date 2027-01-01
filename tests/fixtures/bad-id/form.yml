@@ -1,0 +1,8 @@
+name: Bad id
+description: A test form.
+type: Feature
+body:
+  - type: input
+    id: has space
+    attributes:
+      label: Title
